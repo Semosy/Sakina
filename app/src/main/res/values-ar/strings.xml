@@ -189,13 +189,33 @@
 
     <string name="sess_tree">ارسم شجرتك</string>
     <string name="sess_tree_d">تخيّلها وارسمها وشاهدها تنمو</string>
-    <string name="tree_intro">تخيّل شجرة. انتبه إلى جذعها وأغصانها وكيف تقف. لا يوجد رسم صحيح أو خاطئ. حين تكون جاهزاً، ارسمها بإصبعك على راحتك.</string>
+    <string name="tree_intro">تخيّل شجرة. انتبه إلى جذعها وأغصانها وكيف تقف. لا يوجد رسم صحيح أو خاطئ. ارسم أي جزء منها بإصبعك وسيُكمَل معك.</string>
     <string name="tree_start">ابدأ الرسم</string>
-    <string name="tree_hint">ارسم شجرتك كما تتخيّلها. خذ وقتك.</string>
+    <string name="tree_hint">ابدأ بجذع أو غصن. وحين تتوقف قليلاً سأرسم معك بدوري، وتستطيع الرسم في أي وقت.</string>
     <string name="tree_undo">تراجع</string>
     <string name="tree_clear">مسح</string>
     <string name="tree_finish">انتهيت</string>
     <string name="tree_growing">شجرتك تنمو ببطء…</string>
-    <string name="tree_grown">هذه شجرتك. ابقَ معها ما شئت. لا يُحفظ شيء.</string>
+    <string name="tree_grown">هذه شجرتك، نمت من رسمتك. ابقَ معها ما شئت. لا يُحفظ شيء.</string>
     <string name="tree_again">ارسم أخرى</string>
+    <string name="tree_companion">يرسم معي</string>
+    <string name="tree_mv_extend">أمدّ غصناً…</string>
+    <string name="tree_mv_fork">أفرّع غصناً…</string>
+    <string name="tree_mv_shoot">أضيف فرعاً جانبياً…</string>
+    <string name="tree_mv_leaves">أضيف ورقاً…</string>
+    <string name="tree_mv_root">أُنبت جذوراً…</string>
+    <string name="cf_open">ابحث عن لوني المريح</string>
+    <string name="cf_title">ابحث عن لون يريحك</string>
+    <string name="cf_desc">انظر إلى اللون وانتبه لما تشعر به. إن لم يكن مريحاً اضغط «اللون التالي». سيتلوّن التطبيق كله بهذا اللون.</string>
+    <string name="cf_refine">هل هذه الدرجة مريحة؟ اختر الأنسب لك.</string>
+    <string name="cf_next">اللون التالي</string>
+    <string name="cf_prev">السابق</string>
+    <string name="cf_ok">هذا اللون مريح</string>
+    <string name="cf_count">اللون %1$d من %2$d</string>
+    <string name="cf_soft">أهدأ</string>
+    <string name="cf_mid">متوسط</string>
+    <string name="cf_rich">أغنى</string>
+    <string name="cf_apply">اعتمد هذا اللون</string>
+    <string name="cf_more">جرّب ألواناً أخرى</string>
+    <string name="pal_custom">لوني</string>
 </resources>

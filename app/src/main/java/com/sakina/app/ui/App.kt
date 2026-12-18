@@ -61,13 +61,16 @@ fun SakinaRoot() {
     val ctx = LocalContext.current
     val settings by remember { Prefs.flow(ctx) }.collectAsState(initial = Prefs.initial)
     var screen by rememberSaveable { mutableStateOf(Screen.Home) }
+    LaunchedEffect(settings.palette, settings.customHue, settings.customSat) {
+        ThemePreview.palette = null
+    }
     LaunchedEffect(settings.motionLevel, settings.soundLevel) {
         CalmState.motionLevel = settings.motionLevel
         SoundEngine.volumeLevel = settings.soundLevel
     }
     val lastTitle = remember { intArrayOf(R.string.card_breathing) }
     if (screen != Screen.Home) lastTitle[0] = titleOf(screen)
-    SakinaTheme(settings.palette) {
+    SakinaTheme(settings.palette, settings.customHue, settings.customSat) {
         val p = LocalPalette.current
         CompositionLocalProvider(LocalSettings provides settings) {
             BackHandler(enabled = CalmState.calmNow) { CalmState.calmNow = false }
@@ -92,7 +95,7 @@ fun SakinaRoot() {
                             backDesc = stringResource(R.string.nav_back)
                         ) {
                             val inner = InnerNav.back
-                            if (screen == Screen.Body && inner != null) inner() else screen = Screen.Home
+                            if ((screen == Screen.Body || screen == Screen.Settings) && inner != null) inner() else screen = Screen.Home
                         }
                     }
                     Box(Modifier.weight(1f).fillMaxWidth()) {

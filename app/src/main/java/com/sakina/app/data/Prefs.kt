@@ -28,7 +28,9 @@ data class AppSettings(
     val background: String = "",
     val reminderOn: Boolean = false,
     val reminderMinutes: Int = 1200,
-    val pmrRelax: Boolean? = null
+    val pmrRelax: Boolean? = null,
+    val customHue: Int = -1,
+    val customSat: Int = 40
 ) {
     val motionLevel: Int get() = motion ?: if ("motion" in senses) 0 else 1
     val soundLevel: Int get() = sound ?: if ("sound" in senses || background == "silence") 0 else 1
@@ -45,6 +47,8 @@ object Prefs {
     val REMINDER_ON = booleanPreferencesKey("reminder_on")
     val REMINDER_MIN = intPreferencesKey("reminder_min")
     val PMR_RELAX = booleanPreferencesKey("pmr_relax")
+    val CUSTOM_HUE = intPreferencesKey("c_hue")
+    val CUSTOM_SAT = intPreferencesKey("c_sat")
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -76,6 +80,8 @@ object Prefs {
         background = this[BACKGROUND] ?: "",
         reminderOn = this[REMINDER_ON] ?: false,
         reminderMinutes = this[REMINDER_MIN] ?: 1200,
-        pmrRelax = this[PMR_RELAX]
+        pmrRelax = this[PMR_RELAX],
+        customHue = this[CUSTOM_HUE] ?: -1,
+        customSat = this[CUSTOM_SAT] ?: 40
     )
 }

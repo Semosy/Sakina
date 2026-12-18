@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -59,6 +60,7 @@ fun SettingsScreen() {
     val settings = LocalSettings.current
     val scope = rememberCoroutineScope()
     var denied by remember { mutableStateOf(false) }
+    var finder by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
     val currentLang = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
 
@@ -78,12 +80,25 @@ fun SettingsScreen() {
         if (settings.reminderOn) Reminders.schedule(ctx, v)
     }
 
+    if (finder) {
+        ColorFinder(onClose = { finder = false })
+        return
+    }
+
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item { SectionTitle(stringResource(R.string.set_palette)) }
+        item {
+            QuietButton(
+                stringResource(R.string.cf_open),
+                { finder = true },
+                Modifier.fillMaxWidth(),
+                primary = true
+            )
+        }
         item {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(R.string.pal_night, R.string.pal_moss, R.string.pal_amber).forEachIndexed { i, label ->
@@ -96,6 +111,20 @@ fun SettingsScreen() {
                         )
                         Spacer(Modifier.size(8.dp))
                         Chip(stringResource(label), settings.palette == i) { Prefs.put(ctx, Prefs.PALETTE, i) }
+                    }
+                }
+                if (settings.customHue >= 0) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(customPalette(settings.customHue.toFloat(), settings.customSat / 100f).accent)
+                        )
+                        Spacer(Modifier.size(8.dp))
+                        Chip(stringResource(R.string.pal_custom), settings.palette == CUSTOM_PALETTE) {
+                            Prefs.put(ctx, Prefs.PALETTE, CUSTOM_PALETTE)
+                        }
                     }
                 }
             }
