@@ -24,7 +24,9 @@
     <string name="level_0">هادئ جداً</string>
     <string name="level_1">هادئ</string>
     <string name="level_2">عادي</string>
-    <string name="calm_screen_desc">شاشة الهدوء. المس أي مكان للعودة.</string>
+    <string name="calm_screen_desc">شاشة الهدوء. المس أي مكان، أو اضغط «الرجوع للشاشة».</string>
+    <string name="calm_return">الرجوع للشاشة</string>
+    <string name="nav_back">رجوع</string>
 
     <string name="br_inhale">شهيق</string>
     <string name="br_exhale">زفير</string>

@@ -14,9 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -53,16 +50,8 @@ fun HomeScreen(go: (Screen) -> Unit) {
             .fillMaxSize()
             .padding(horizontal = 20.dp)
     ) {
-        Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.CenterEnd) {
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .calmClick(onClick = { go(Screen.Settings) })
-                    .semantics { contentDescription = settingsDesc },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.Settings, contentDescription = null, tint = p.muted.copy(alpha = 0.4f))
-            }
+        Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.CenterEnd) {
+            RoundIconButton(IconKind.SETTINGS, settingsDesc, { go(Screen.Settings) })
         }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             BreathCircle(
@@ -91,7 +80,8 @@ fun HomeScreen(go: (Screen) -> Unit) {
                         Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .heightIn(min = 96.dp)
+                            .heightIn(min = 96.dp),
+                        icon = iconFor(s)
                     )
                 }
             }
@@ -105,4 +95,11 @@ private fun cardText(s: Screen): Pair<Int, Int> = when (s) {
     Screen.Sounds -> R.string.card_sounds to R.string.card_sounds_d
     Screen.Body -> R.string.card_body to R.string.card_body_d
     else -> R.string.card_log to R.string.card_log_d
+}
+
+private fun iconFor(s: Screen): IconKind = when (s) {
+    Screen.Breathing -> IconKind.BREATH
+    Screen.Sounds -> IconKind.SOUNDS
+    Screen.Body -> IconKind.BODY
+    else -> IconKind.LOG
 }

@@ -30,6 +30,11 @@ object CalmState {
     }
 }
 
+/** A screen with its own inner levels (e.g. a running session) registers how to step back one level. */
+object InnerNav {
+    var back by mutableStateOf<(() -> Unit)?>(null)
+}
+
 @Composable
 fun rememberClock(ignorePause: Boolean = false, startMs: Long = 0L): LongState {
     val time = remember { mutableLongStateOf(startMs) }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -123,6 +124,17 @@ fun BodyScreen(onLog: () -> Unit) {
     var def by rememberSaveable { mutableStateOf<SessionDef?>(null) }
     var place by rememberSaveable { mutableStateOf<String?>(null) }
     var running by rememberSaveable { mutableStateOf(false) }
+    val hasInner = def != null
+    DisposableEffect(hasInner) {
+        if (hasInner) {
+            InnerNav.back = {
+                def = null
+                place = null
+                running = false
+            }
+        }
+        onDispose { if (hasInner) InnerNav.back = null }
+    }
     BackHandler(enabled = def != null) {
         def = null
         place = null
@@ -243,7 +255,7 @@ private fun SessionRunner(steps: List<Step>, onClose: () -> Unit, onLog: () -> U
         }
         if (finished) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                QuietButton(stringResource(R.string.sess_log), onLog)
+                QuietButton(stringResource(R.string.sess_log), onLog, primary = true)
                 QuietButton(stringResource(R.string.sess_done), onClose)
             }
         } else {
@@ -253,7 +265,8 @@ private fun SessionRunner(steps: List<Step>, onClose: () -> Unit, onLog: () -> U
                     {
                         index += 1
                         startAt.longValue = clock.longValue
-                    }
+                    },
+                    primary = step.tap
                 )
                 QuietButton(stringResource(R.string.sess_done), onClose)
             }

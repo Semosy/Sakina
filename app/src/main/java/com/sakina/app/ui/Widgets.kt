@@ -12,10 +12,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,13 +33,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -61,21 +68,86 @@ fun Modifier.calmClick(label: String? = null, onClick: () -> Unit): Modifier = c
 }
 
 @Composable
-fun CalmCard(title: String, desc: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun CalmCard(
+    title: String,
+    desc: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: IconKind? = null
+) {
     val p = LocalPalette.current
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     Column(
         modifier
             .calmClick(onClick = onClick)
             .clip(shape)
-            .background(p.surface)
+            .background(Brush.verticalGradient(listOf(lerp(p.surface, p.text, 0.06f), p.surface)))
             .border(1.dp, p.outline, shape)
             .padding(16.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(title, color = p.text, fontSize = 18.sp, fontWeight = FontWeight.Medium)
-        Spacer(Modifier.height(4.dp))
-        Text(desc, color = p.muted, fontSize = 14.sp, lineHeight = 20.sp)
+        if (icon != null) {
+            IconBadge(icon)
+            Spacer(Modifier.height(12.dp))
+        }
+        Text(title, color = p.text, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+        if (desc.isNotEmpty()) {
+            Spacer(Modifier.height(4.dp))
+            Text(desc, color = p.muted, fontSize = 13.sp, lineHeight = 19.sp)
+        }
+    }
+}
+
+@Composable
+fun IconBadge(kind: IconKind, size: Dp = 40.dp) {
+    val p = LocalPalette.current
+    Box(
+        Modifier
+            .size(size)
+            .clip(RoundedCornerShape(14.dp))
+            .background(p.accent.copy(alpha = 0.16f)),
+        contentAlignment = Alignment.Center
+    ) {
+        SakinaIcon(kind, p.accent, 22.dp)
+    }
+}
+
+@Composable
+fun RoundIconButton(kind: IconKind, desc: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val p = LocalPalette.current
+    Box(
+        modifier
+            .size(48.dp)
+            .calmClick(onClick = onClick)
+            .semantics { contentDescription = desc },
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(p.surface)
+                .border(1.dp, p.outline, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            SakinaIcon(kind, p.text, 22.dp)
+        }
+    }
+}
+
+@Composable
+fun ScreenTopBar(title: String, backDesc: String, onBack: () -> Unit) {
+    val p = LocalPalette.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RoundIconButton(IconKind.BACK, backDesc, onBack)
+        Spacer(Modifier.width(8.dp))
+        Text(title, color = p.text, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1)
     }
 }
 
@@ -89,17 +161,22 @@ fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
             .semantics { this.selected = selected }
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) p.accent.copy(alpha = 0.22f) else Color.Transparent)
+            .background(if (selected) p.accent.copy(alpha = 0.2f) else p.surface)
             .border(1.dp, if (selected) p.accent else p.outline, shape)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, color = p.text, fontSize = 16.sp)
+        Text(
+            text,
+            color = if (selected) p.text else p.muted,
+            fontSize = 16.sp,
+            fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal
+        )
     }
 }
 
 @Composable
-fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, primary: Boolean = false) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(28.dp)
     Box(
@@ -107,11 +184,17 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
             .calmClick(onClick = onClick)
             .heightIn(min = 56.dp)
             .clip(shape)
-            .border(1.dp, p.outline, shape)
-            .padding(horizontal = 24.dp),
+            .background(if (primary) p.accent else p.surface)
+            .border(1.dp, if (primary) p.accent else p.outline, shape)
+            .padding(horizontal = 26.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, color = p.text, fontSize = 17.sp)
+        Text(
+            text,
+            color = if (primary) p.bg else p.text,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Medium
+        )
     }
 }
 
@@ -124,73 +207,6 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Medium,
         modifier = modifier.padding(top = 8.dp)
     )
-}
-
-enum class IconKind { SPEAKER, MUTED, PAUSE, PLAY, CALM, LEVELS }
-
-@Composable
-fun BarIcon(kind: IconKind, color: Color, size: Dp = 28.dp) {
-    Canvas(Modifier.size(size)) {
-        val w = this.size.width
-        val h = this.size.height
-        val stroke = Stroke(width = w * 0.09f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        when (kind) {
-            IconKind.SPEAKER, IconKind.MUTED -> {
-                val body = Path().apply {
-                    moveTo(w * 0.10f, h * 0.38f)
-                    lineTo(w * 0.28f, h * 0.38f)
-                    lineTo(w * 0.48f, h * 0.20f)
-                    lineTo(w * 0.48f, h * 0.80f)
-                    lineTo(w * 0.28f, h * 0.62f)
-                    lineTo(w * 0.10f, h * 0.62f)
-                    close()
-                }
-                drawPath(body, color)
-                if (kind == IconKind.SPEAKER) {
-                    drawArc(
-                        color, -45f, 90f, false,
-                        topLeft = Offset(w * 0.30f, h * 0.30f),
-                        size = Size(w * 0.40f, h * 0.40f),
-                        style = stroke
-                    )
-                    drawArc(
-                        color, -45f, 90f, false,
-                        topLeft = Offset(w * 0.16f, h * 0.16f),
-                        size = Size(w * 0.68f, h * 0.68f),
-                        style = stroke
-                    )
-                } else {
-                    drawLine(color, Offset(w * 0.64f, h * 0.38f), Offset(w * 0.90f, h * 0.62f), stroke.width, StrokeCap.Round)
-                    drawLine(color, Offset(w * 0.64f, h * 0.62f), Offset(w * 0.90f, h * 0.38f), stroke.width, StrokeCap.Round)
-                }
-            }
-            IconKind.PAUSE -> {
-                drawRoundRect(color, Offset(w * 0.24f, h * 0.20f), Size(w * 0.18f, h * 0.60f), CornerRadius(w * 0.05f))
-                drawRoundRect(color, Offset(w * 0.58f, h * 0.20f), Size(w * 0.18f, h * 0.60f), CornerRadius(w * 0.05f))
-            }
-            IconKind.PLAY -> {
-                val tri = Path().apply {
-                    moveTo(w * 0.28f, h * 0.18f)
-                    lineTo(w * 0.80f, h * 0.50f)
-                    lineTo(w * 0.28f, h * 0.82f)
-                    close()
-                }
-                drawPath(tri, color)
-            }
-            IconKind.CALM -> {
-                drawCircle(color, radius = w * 0.12f, center = Offset(w / 2f, h / 2f))
-                drawCircle(color, radius = w * 0.34f, center = Offset(w / 2f, h / 2f), style = stroke)
-            }
-            IconKind.LEVELS -> {
-                drawLine(color, Offset(w * 0.14f, h * 0.26f), Offset(w * 0.86f, h * 0.26f), stroke.width, StrokeCap.Round)
-                drawLine(color, Offset(w * 0.14f, h * 0.50f), Offset(w * 0.86f, h * 0.50f), stroke.width, StrokeCap.Round)
-                drawLine(color, Offset(w * 0.14f, h * 0.74f), Offset(w * 0.86f, h * 0.74f), stroke.width, StrokeCap.Round)
-                drawCircle(color, w * 0.09f, Offset(w * 0.34f, h * 0.26f))
-                drawCircle(color, w * 0.09f, Offset(w * 0.66f, h * 0.50f))
-                drawCircle(color, w * 0.09f, Offset(w * 0.44f, h * 0.74f))
-            }
-        }
-    }
 }
 
 fun ease(x: Float): Float = ((1 - cos(PI * x.coerceIn(0f, 1f))) / 2).toFloat()

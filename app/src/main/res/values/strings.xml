@@ -24,7 +24,9 @@
     <string name="level_0">Very calm</string>
     <string name="level_1">Calm</string>
     <string name="level_2">Normal</string>
-    <string name="calm_screen_desc">Calm screen. Tap anywhere to return.</string>
+    <string name="calm_screen_desc">Calm screen. Tap anywhere, or press Return to go back.</string>
+    <string name="calm_return">Return to screen</string>
+    <string name="nav_back">Back</string>
 
     <string name="br_inhale">Breathe in</string>
     <string name="br_exhale">Breathe out</string>
