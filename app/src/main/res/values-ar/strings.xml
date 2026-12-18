@@ -186,4 +186,16 @@
     <string name="notif_playing">الصوت يعمل</string>
     <string name="ch_playback">التشغيل</string>
     <string name="ch_reminder">التذكير اليومي</string>
+
+    <string name="sess_tree">ارسم شجرتك</string>
+    <string name="sess_tree_d">تخيّلها وارسمها وشاهدها تنمو</string>
+    <string name="tree_intro">تخيّل شجرة. انتبه إلى جذعها وأغصانها وكيف تقف. لا يوجد رسم صحيح أو خاطئ. حين تكون جاهزاً، ارسمها بإصبعك على راحتك.</string>
+    <string name="tree_start">ابدأ الرسم</string>
+    <string name="tree_hint">ارسم شجرتك كما تتخيّلها. خذ وقتك.</string>
+    <string name="tree_undo">تراجع</string>
+    <string name="tree_clear">مسح</string>
+    <string name="tree_finish">انتهيت</string>
+    <string name="tree_growing">شجرتك تنمو ببطء…</string>
+    <string name="tree_grown">هذه شجرتك. ابقَ معها ما شئت. لا يُحفظ شيء.</string>
+    <string name="tree_again">ارسم أخرى</string>
 </resources>

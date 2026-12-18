@@ -186,4 +186,16 @@
     <string name="notif_playing">Sound is playing</string>
     <string name="ch_playback">Playback</string>
     <string name="ch_reminder">Daily reminder</string>
+
+    <string name="sess_tree">Draw your tree</string>
+    <string name="sess_tree_d">Imagine it, draw it, watch it grow</string>
+    <string name="tree_intro">Picture a tree. Notice its trunk, its branches, how it stands. There is no right or wrong drawing. When you are ready, draw it with your finger, at your own pace.</string>
+    <string name="tree_start">Start drawing</string>
+    <string name="tree_hint">Draw your tree the way you picture it. Take your time.</string>
+    <string name="tree_undo">Undo</string>
+    <string name="tree_clear">Clear</string>
+    <string name="tree_finish">Finish</string>
+    <string name="tree_growing">Your tree is growing, slowly…</string>
+    <string name="tree_grown">This is your tree. Stay with it as long as you like. Nothing is saved.</string>
+    <string name="tree_again">Draw another</string>
 </resources>

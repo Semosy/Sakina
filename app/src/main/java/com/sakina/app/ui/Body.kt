@@ -43,7 +43,8 @@ enum class SessionDef(val key: String, @StringRes val title: Int, @StringRes val
     BODYSCAN("bodyscan", R.string.sess_bodyscan, R.string.sess_bodyscan_d),
     PMR("pmr", R.string.sess_pmr, R.string.sess_pmr_d),
     PRESSURE("pressure", R.string.sess_pressure, R.string.sess_pressure_d),
-    SAFE("safe", R.string.sess_safe, R.string.sess_safe_d)
+    SAFE("safe", R.string.sess_safe, R.string.sess_safe_d),
+    TREE("tree", R.string.sess_tree, R.string.sess_tree_d)
 }
 
 data class Step(val text: String, val ms: Long, val tap: Boolean = false)
@@ -101,6 +102,7 @@ fun buildSteps(c: Context, def: SessionDef, relaxOnly: Boolean, place: String?):
             s(R.string.dp_shoulders, 30000),
             s(R.string.dp_end, 8000)
         )
+        SessionDef.TREE -> emptyList()
         SessionDef.SAFE -> {
             val body = when (place) {
                 "room" -> listOf(R.string.sp_r1, R.string.sp_r2, R.string.sp_r3)
@@ -141,6 +143,14 @@ fun BodyScreen(onLog: () -> Unit) {
         running = false
     }
     val current = def
+    if (current == SessionDef.TREE) {
+        TreeActivity(onClose = {
+            def = null
+            place = null
+            running = false
+        })
+        return
+    }
     if (current != null && running) {
         val steps = remember(current, place, settings.relaxOnly) {
             buildSteps(ctx, current, settings.relaxOnly, place)
@@ -182,7 +192,7 @@ fun BodyScreen(onLog: () -> Unit) {
         return
     }
     val list = if (settings.pressure == "avoid") {
-        listOf(SessionDef.GROUNDING, SessionDef.BODYSCAN, SessionDef.PMR, SessionDef.SAFE, SessionDef.PRESSURE)
+        listOf(SessionDef.GROUNDING, SessionDef.BODYSCAN, SessionDef.PMR, SessionDef.SAFE, SessionDef.TREE, SessionDef.PRESSURE)
     } else {
         SessionDef.entries.toList()
     }

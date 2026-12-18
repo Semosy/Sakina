@@ -186,7 +186,7 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
             .clip(shape)
             .background(if (primary) p.accent else p.surface)
             .border(1.dp, if (primary) p.accent else p.outline, shape)
-            .padding(horizontal = 26.dp),
+            .padding(horizontal = 20.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
