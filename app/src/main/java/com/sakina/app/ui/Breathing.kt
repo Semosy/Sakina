@@ -2,11 +2,8 @@
 
 package com.sakina.app.ui
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,6 +72,7 @@ private fun BreathBody(inhaleMs: Long, exhaleMs: Long, minutes: Int) {
     val inhale by remember { derivedStateOf { clock.longValue % cycle < inhaleMs } }
     val done by remember { derivedStateOf { minutes > 0 && clock.longValue >= minutes * 60_000L } }
     val circleAlpha by animateFloatAsState(if (done) 0.25f else 1f, tween(2500), label = "circle")
+    val doneAlpha by animateFloatAsState(if (done) 1f else 0f, tween(if (done) 1500 else 800), label = "done")
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             BreathCircle(
@@ -95,16 +93,16 @@ private fun BreathBody(inhaleMs: Long, exhaleMs: Long, minutes: Int) {
                     alpha = if (done) 0f else env
                 }
             )
-            AnimatedVisibility(done, enter = fadeIn(tween(1500)), exit = fadeOut(tween(800))) {
-                Text(
-                    stringResource(R.string.br_done),
-                    color = p.text,
-                    fontSize = 22.sp,
-                    lineHeight = 32.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 32.dp)
-                )
-            }
+            Text(
+                stringResource(R.string.br_done),
+                color = p.text,
+                fontSize = 22.sp,
+                lineHeight = 32.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(horizontal = 32.dp)
+                    .graphicsLayer { alpha = doneAlpha }
+            )
         }
         Spacer(Modifier.height(16.dp))
     }
