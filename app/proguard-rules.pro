@@ -1,0 +1,2 @@
+-keep class androidx.work.impl.** { *; }
+-dontwarn org.jetbrains.annotations.**

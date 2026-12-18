@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_animals_birds">Birds</string>
+    <string name="s_animals_cat_purring">Cat purring</string>
+    <string name="s_animals_crickets">Crickets</string>
+    <string name="s_animals_frog">Frogs</string>
+    <string name="s_animals_owl">Owl</string>
+    <string name="s_animals_whale">Whale song</string>
+    <string name="s_binaural_binaural_alpha">Alpha tone</string>
+    <string name="s_binaural_binaural_beta">Beta tone (stimulating)</string>
+    <string name="s_binaural_binaural_theta">Theta tone</string>
+    <string name="s_nature_campfire">Campfire</string>
+    <string name="s_nature_droplets">Droplets</string>
+    <string name="s_nature_jungle">Jungle</string>
+    <string name="s_nature_river">River</string>
+    <string name="s_nature_waterfall">Waterfall</string>
+    <string name="s_nature_waves">Waves</string>
+    <string name="s_nature_wind">Wind</string>
+    <string name="s_nature_wind_in_trees">Wind in trees</string>
+    <string name="s_noise_brown_noise">Brown noise</string>
+    <string name="s_places_cafe">Cafe</string>
+    <string name="s_places_church">Church</string>
+    <string name="s_places_library">Library</string>
+    <string name="s_places_night_village">Night village</string>
+    <string name="s_places_temple">Temple</string>
+    <string name="s_places_underwater">Underwater</string>
+    <string name="s_rain_heavy_rain">Heavy rain</string>
+    <string name="s_rain_light_rain">Light rain</string>
+    <string name="s_rain_rain_on_leaves">Rain on leaves</string>
+    <string name="s_rain_rain_on_tent">Rain on a tent</string>
+    <string name="s_rain_rain_on_window">Rain on a window</string>
+    <string name="s_rain_thunder">Thunder</string>
+    <string name="s_things_ceiling_fan">Ceiling fan</string>
+    <string name="s_things_clock">Ticking clock</string>
+    <string name="s_things_singing_bowl">Singing bowl</string>
+    <string name="s_things_wind_chimes">Wind chimes</string>
+    <string name="s_transport_inside_a_train">Inside a train</string>
+    <string name="s_transport_sailboat">Sailboat</string>
+</resources>

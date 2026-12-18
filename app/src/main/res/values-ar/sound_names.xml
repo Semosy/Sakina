@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_animals_birds">طيور</string>
+    <string name="s_animals_cat_purring">خرخرة قط</string>
+    <string name="s_animals_crickets">صرصار الليل</string>
+    <string name="s_animals_frog">ضفادع</string>
+    <string name="s_animals_owl">بومة</string>
+    <string name="s_animals_whale">غناء الحوت</string>
+    <string name="s_binaural_binaural_alpha">نغمة ألفا</string>
+    <string name="s_binaural_binaural_beta">نغمة بيتا (منبّهة)</string>
+    <string name="s_binaural_binaural_theta">نغمة ثيتا</string>
+    <string name="s_nature_campfire">نار المخيم</string>
+    <string name="s_nature_droplets">قطرات</string>
+    <string name="s_nature_jungle">غابة استوائية</string>
+    <string name="s_nature_river">نهر</string>
+    <string name="s_nature_waterfall">شلال</string>
+    <string name="s_nature_waves">أمواج</string>
+    <string name="s_nature_wind">ريح</string>
+    <string name="s_nature_wind_in_trees">ريح بين الأشجار</string>
+    <string name="s_noise_brown_noise">ضجيج بني</string>
+    <string name="s_places_cafe">مقهى</string>
+    <string name="s_places_church">كنيسة</string>
+    <string name="s_places_library">مكتبة</string>
+    <string name="s_places_night_village">قرية ليلاً</string>
+    <string name="s_places_temple">معبد</string>
+    <string name="s_places_underwater">تحت الماء</string>
+    <string name="s_rain_heavy_rain">مطر غزير</string>
+    <string name="s_rain_light_rain">مطر خفيف</string>
+    <string name="s_rain_rain_on_leaves">مطر على الأوراق</string>
+    <string name="s_rain_rain_on_tent">مطر على خيمة</string>
+    <string name="s_rain_rain_on_window">مطر على نافذة</string>
+    <string name="s_rain_thunder">رعد</string>
+    <string name="s_things_ceiling_fan">مروحة سقف</string>
+    <string name="s_things_clock">ساعة تدق</string>
+    <string name="s_things_singing_bowl">وعاء غنائي</string>
+    <string name="s_things_wind_chimes">أجراس الريح</string>
+    <string name="s_transport_inside_a_train">داخل قطار</string>
+    <string name="s_transport_sailboat">مركب شراعي</string>
+</resources>
