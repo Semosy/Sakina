@@ -24,7 +24,7 @@ object CalmState {
     val amp: Float
         get() = if (reducedMotion) 0f else floatArrayOf(0.45f, 0.7f, 1f)[motionLevel.coerceIn(0, 2)]
 
-    fun setPaused(value: Boolean) {
+    fun applyPaused(value: Boolean) {
         paused = value
         SoundEngine.onPausedChanged(value)
     }

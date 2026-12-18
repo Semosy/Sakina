@@ -56,7 +56,7 @@ object SoundEngine {
 
     private val noisy = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            if (playingId != null) CalmState.setPaused(true)
+            if (playingId != null) CalmState.applyPaused(true)
         }
     }
 
@@ -65,7 +65,7 @@ object SoundEngine {
             AudioManager.AUDIOFOCUS_LOSS -> stop()
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (playingId != null && !CalmState.paused) {
                 pausedByFocus = true
-                CalmState.setPaused(true)
+                CalmState.applyPaused(true)
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
                 duck = 0.3f
@@ -77,7 +77,7 @@ object SoundEngine {
                 masterMs = 1500f
                 if (pausedByFocus) {
                     pausedByFocus = false
-                    CalmState.setPaused(false)
+                    CalmState.applyPaused(false)
                 } else {
                     updateTarget()
                 }
@@ -117,7 +117,7 @@ object SoundEngine {
 
     fun play(id: String) {
         ensure()
-        if (CalmState.paused) CalmState.setPaused(false)
+        if (CalmState.paused) CalmState.applyPaused(false)
         requestFocus()
         val item = MediaItem.fromUri(soundUri(id))
         currentItem = item

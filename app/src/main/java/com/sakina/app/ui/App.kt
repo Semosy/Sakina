@@ -200,7 +200,7 @@ private fun ControlBar() {
             stringResource(if (paused) R.string.bar_resume else R.string.bar_pause),
             paused,
             Modifier.weight(1f)
-        ) { CalmState.setPaused(!paused) }
+        ) { CalmState.applyPaused(!paused) }
         BarButton(
             IconKind.CALM,
             stringResource(R.string.bar_calm),
